@@ -1,0 +1,198 @@
+<!DOCTYPE html>
+<html lang="en">
+<head>
+    <meta charset="UTF-8">
+    <meta name="viewport" content="width=device-width, initial-scale=1.0">
+    <title>Naim's Car Service</title>
+    <link rel="preconnect" href="https://fonts.googleapis.com">
+    <link rel="preconnect" href="https://fonts.gstatic.com" crossorigin>
+    <link href="https://fonts.googleapis.com/css2?family=Inter:wght@400;500;600&family=Poppins:wght@500;600;700&display=swap" rel="stylesheet">
+    <link rel="stylesheet" href="https://cdnjs.cloudflare.com/ajax/libs/font-awesome/6.4.0/css/all.min.css">
+    <link rel="stylesheet" href="premium-styles.css">
+    <script src="supabase-config.js"></script>
+    <script src="supabase-service.js"></script>
+</head>
+<body>
+
+    <!-- Splash Screen -->
+    <div id="splash-screen">
+        <i class="fa-solid fa-car-side splash-logo"></i>
+        <h1>Naim's Car Service</h1>
+        <p class="text-slate">Premium Care for Your Car</p>
+    </div>
+
+    <!-- Welcome Screen -->
+    <div id="welcome-screen" class="hidden">
+        <div class="car-illustration"></div>
+        <div class="mumbai-warning">
+            <i class="fa-solid fa-triangle-exclamation"></i>
+            <span><strong>Note:</strong> Mechanics are available only in Mumbai.</span>
+        </div>
+        <h2>Welcome to Naim's Car Service</h2>
+        <p>We treat your car like our own.</p>
+        <button class="btn btn-primary" onclick="navigateTo('auth')">Get Started</button>
+    </div>
+
+    <!-- Login -->
+    <div id="auth-screen" class="hidden">
+        <div class="auth-card fade-in">
+            <h2>Login</h2>
+            <div class="input-group">
+                <label>Email Address</label>
+                <i class="fa-solid fa-envelope input-icon"></i>
+                <input type="email" id="login-email" class="input-field" placeholder="Enter email">
+                <div class="error-msg" id="email-error">Please enter a valid email</div>
+            </div>
+            <div class="input-group">
+                <label>Password</label>
+                <i class="fa-solid fa-lock input-icon"></i>
+                <input type="password" id="login-password" class="input-field" placeholder="Enter password">
+            </div>
+            <button class="btn btn-primary" onclick="handleLogin()">Login</button>
+        </div>
+    </div>
+
+    <!-- Main App -->
+    <main id="app-container" class="hidden">
+        <section id="home-screen" class="screen fade-in">
+            <div class="header-section">
+                <div class="user-greeting">
+                    <p class="text-slate">Hello,</p>
+                    <h2>Naim 👋</h2>
+                </div>
+                <i class="fa-solid fa-car" style="color: var(--primary-green);"></i>
+            </div>
+            <div class="mumbai-warning">
+                <i class="fa-solid fa-location-dot"></i>
+                <span><strong>Location:</strong> Service restricted to Mumbai only.</span>
+            </div>
+            <h3 class="section-title">Recent Requests</h3>
+            <div id="recent-services-list"></div>
+        </section>
+
+        <section id="my-services-screen" class="screen hidden">
+            <h2>My Services</h2>
+            <div id="all-services-list"></div>
+        </section>
+
+        <section id="profile-screen" class="screen hidden">
+            <h2>Profile</h2>
+            <div class="profile-header">
+                <div class="profile-pic"></div>
+                <div>
+                    <h3>Naim's Car Service</h3>
+                    <p class="text-slate">+91 98765 43210</p>
+                </div>
+            </div>
+            <div class="profile-menu-item">
+                <i class="fa-solid fa-car"></i>
+                <span>My Cars</span>
+            </div>
+            <div class="profile-menu-item">
+                <i class="fa-solid fa-bell"></i>
+                <span>Notifications</span>
+            </div>
+            <div class="profile-menu-item">
+                <i class="fa-brands fa-whatsapp"></i>
+                <span>Contact Support</span>
+            </div>
+            <button class="btn btn-outline-danger" onclick="window.location.reload()">Logout</button>
+        </section>
+    </main>
+
+    <button id="fab-btn" class="fab hidden" onclick="openApplyService()">
+        <i class="fa-solid fa-plus"></i>
+    </button>
+
+    <nav id="bottom-nav" class="bottom-nav hidden">
+        <button class="nav-item active" onclick="switchTab('home')">
+            <i class="fa-solid fa-house"></i>
+            <span>Home</span>
+        </button>
+        <button class="nav-item" onclick="switchTab('my-services')">
+            <i class="fa-solid fa-wrench"></i>
+            <span>Services</span>
+        </button>
+        <button class="nav-item" onclick="switchTab('profile')">
+            <i class="fa-solid fa-user"></i>
+            <span>Profile</span>
+        </button>
+    </nav>
+
+    <div id="apply-service-overlay" class="hidden">
+        <div class="screen fade-in">
+            <div class="header-section">
+                <i class="fa-solid fa-arrow-left text-slate" onclick="closeApplyService()"></i>
+                <h2>Book Service</h2>
+                <div style="width: 24px;"></div>
+            </div>
+            <div class="mumbai-warning">
+                <i class="fa-solid fa-circle-info"></i>
+                <span>Please ensure you are in Mumbai before applying.</span>
+            </div>
+            <form id="service-form" onsubmit="submitService(event)">
+                <div class="input-group">
+                    <label>Full Name</label>
+                    <i class="fa-regular fa-user input-icon"></i>
+                    <input type="text" id="form-name" class="input-field" placeholder="e.g. Naim Khan" required>
+                </div>
+                <div class="input-group">
+                    <label>WhatsApp Number</label>
+                    <i class="fa-brands fa-whatsapp input-icon"></i>
+                    <input type="tel" id="form-phone" class="input-field" placeholder="+91 98765 43210" required>
+                </div>
+                <div class="input-group">
+                    <label>Car Name / Model</label>
+                    <i class="fa-solid fa-car input-icon"></i>
+                    <input type="text" id="form-car" class="input-field" placeholder="e.g. Honda City" required>
+                </div>
+                <div class="input-group">
+                    <label>Service Type</label>
+                    <div class="service-type-grid">
+                        <div class="type-option" onclick="selectServiceType(this, 'Denting Painting')">
+                            <i class="fa-solid fa-spray-can-sparkles"></i>
+                            <span>Denting/Painting</span>
+                        </div>
+                        <div class="type-option" onclick="selectServiceType(this, 'General Service')">
+                            <i class="fa-solid fa-screwdriver-wrench"></i>
+                            <span>Service</span>
+                        </div>
+                        <div class="type-option" onclick="selectServiceType(this, 'Electric Work')">
+                            <i class="fa-solid fa-bolt"></i>
+                            <span>Electric Work</span>
+                        </div>
+                        <div class="type-option" onclick="selectServiceType(this, 'AC Work')">
+                            <i class="fa-solid fa-fan"></i>
+                            <span>AC Work</span>
+                        </div>
+                        <div class="type-option" onclick="selectServiceType(this, 'Restore Car')">
+                            <i class="fa-solid fa-gem"></i>
+                            <span>Restore Car</span>
+                        </div>
+                    </div>
+                    <input type="hidden" id="form-service-type" required>
+                </div>
+                <div class="input-group">
+                    <label>Describe Issue</label>
+                    <textarea class="input-field" id="form-desc" placeholder="Describe problem..." maxlength="150"></textarea>
+                </div>
+                <div class="flex" style="gap: 12px; margin-top: 20px;">
+                    <button type="button" class="btn btn-outline-danger" onclick="closeApplyService()">Cancel</button>
+                    <button type="submit" class="btn btn-primary" id="apply-btn" disabled>Apply Now</button>
+                </div>
+            </form>
+        </div>
+    </div>
+
+    <div id="success-screen" class="hidden">
+        <div class="success-icon"><i class="fa-solid fa-check"></i></div>
+        <h2>Request Sent!</h2>
+        <p>We have received your request. The mechanic will review it shortly.</p>
+        <p class="text-slate"><strong>Next Step:</strong> Wait for approval.</p>
+        <button class="btn btn-primary" onclick="finishSuccessFlow()">Go to My Services</button>
+    </div>
+
+    <div id="toast-container"></div>
+    <script src="premium-script.js"></script>
+</body>
+</html>

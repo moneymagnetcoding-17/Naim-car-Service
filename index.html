@@ -1,0 +1,322 @@
+<!DOCTYPE html>
+<html lang="en">
+<head>
+    <meta charset="UTF-8">
+    <meta name="viewport" content="width=device-width, initial-scale=1.0">
+    <title>Naim's Car Service</title>
+    <link rel="stylesheet" href="styles.css">
+    <link href="https://fonts.googleapis.com/css2?family=Inter:wght@400;500;600;700&display=swap" rel="stylesheet">
+</head>
+<body>
+    <!-- Landing Page -->
+    <div id="landing-page" class="page active">
+        <div class="landing-container">
+            <div class="mechanic-image">
+                <img src="https://via.placeholder.com/300x200/1a1a1a/ffffff?text=Mechanic+Working" alt="Mechanic working on car">
+            </div>
+            <div class="location-warning">
+                <span class="warning-icon">⚠️</span>
+                <span>Note: Mechanics are available only in Mumbai.</span>
+            </div>
+            <h1 class="welcome-title">Welcome to Naim's Car Service</h1>
+            <p class="welcome-subtitle">We treat your car like our own.</p>
+            <button class="get-started-btn" onclick="showPage('login-page')">Get Started</button>
+        </div>
+    </div>
+
+    <!-- Login Page -->
+    <div id="login-page" class="page">
+        <div class="login-container">
+            <h2 class="login-title">Login</h2>
+            <div class="input-group">
+                <label class="input-label">Email Address</label>
+                <div class="input-wrapper">
+                    <span class="input-icon">📧</span>
+                    <input type="email" class="input-field" placeholder="Enter email">
+                </div>
+            </div>
+            <div class="input-group">
+                <label class="input-label">Password</label>
+                <div class="input-wrapper">
+                    <span class="input-icon">🔒</span>
+                    <input type="password" class="input-field" placeholder="Enter password">
+                </div>
+            </div>
+            <button class="login-btn" onclick="showPage('home-page')">Login</button>
+        </div>
+    </div>
+
+    <!-- Home Page -->
+    <div id="home-page" class="page">
+        <div class="mobile-container">
+            <div class="header">
+                <div class="greeting">
+                    <span>Hello, Naim</span>
+                    <span class="wave">👋</span>
+                </div>
+                <div class="car-icon">🚗</div>
+            </div>
+            
+            <div class="location-banner">
+                <span class="location-icon">📍</span>
+                <span>Location: Service restricted to Mumbai only.</span>
+            </div>
+
+            <div class="content">
+                <h3 class="section-title">Recent Requests</h3>
+                <div class="request-list">
+                    <div class="request-item">
+                        <div class="request-info">
+                            <h4>Maruti Swift</h4>
+                            <p>Denting Painting</p>
+                            <span class="status approved">APPROVED</span>
+                            <p class="service-message">Service Scheduled Successfully.</p>
+                        </div>
+                        <div class="request-date">Nov 01, 2023</div>
+                    </div>
+                    <div class="request-item">
+                        <div class="request-info">
+                            <h4>Honda City</h4>
+                            <p>AC Work</p>
+                            <span class="status pending">PENDING APPROVAL</span>
+                        </div>
+                        <div class="request-date">Nov 05, 2023</div>
+                    </div>
+                </div>
+            </div>
+
+            <button class="fab">+</button>
+
+            <div class="bottom-nav">
+                <div class="nav-item active" onclick="showPage('home-page')">
+                    <span class="nav-icon">🏠</span>
+                    <span class="nav-label">Home</span>
+                </div>
+                <div class="nav-item" onclick="showPage('services-page')">
+                    <span class="nav-icon">🔧</span>
+                    <span class="nav-label">Services</span>
+                </div>
+                <div class="nav-item" onclick="showPage('profile-page')">
+                    <span class="nav-icon">👤</span>
+                    <span class="nav-label">Profile</span>
+                </div>
+            </div>
+        </div>
+    </div>
+
+    <!-- Services Page -->
+    <div id="services-page" class="page">
+        <div class="mobile-container">
+            <div class="header">
+                <h2 class="page-title">My Services</h2>
+            </div>
+
+            <div class="content">
+                <div class="service-list">
+                    <div class="service-item">
+                        <div class="service-info">
+                            <h4>Maruti Swift - Denting Painting</h4>
+                            <span class="status approved">APPROVED</span>
+                            <p class="service-message">Service Scheduled Successfully.</p>
+                        </div>
+                    </div>
+                    <div class="service-item">
+                        <div class="service-info">
+                            <h4>Honda City - AC Work</h4>
+                            <span class="status pending">PENDING APPROVAL</span>
+                            <button class="simulate-btn">Simulate Mechanic Answer</button>
+                        </div>
+                    </div>
+                </div>
+            </div>
+
+            <button class="fab">+</button>
+
+            <div class="bottom-nav">
+                <div class="nav-item" onclick="showPage('home-page')">
+                    <span class="nav-icon">🏠</span>
+                    <span class="nav-label">Home</span>
+                </div>
+                <div class="nav-item active" onclick="showPage('services-page')">
+                    <span class="nav-icon">🔧</span>
+                    <span class="nav-label">Services</span>
+                </div>
+                <div class="nav-item" onclick="showPage('profile-page')">
+                    <span class="nav-icon">👤</span>
+                    <span class="nav-label">Profile</span>
+                </div>
+            </div>
+        </div>
+    </div>
+
+    <!-- Profile Page -->
+    <div id="profile-page" class="page">
+        <div class="mobile-container">
+            <div class="profile-header">
+                <h2 class="page-title">Profile</h2>
+                <div class="profile-info">
+                    <div class="profile-picture">
+                        <img src="https://via.placeholder.com/100x100/4CAF50/ffffff?text=NC" alt="Profile">
+                    </div>
+                    <h3>Naim's Car Service</h3>
+                    <p class="phone">+91 98765 43210</p>
+                </div>
+            </div>
+
+            <div class="content">
+                <div class="menu-items">
+                    <div class="menu-item">
+                        <span class="menu-icon">🚗</span>
+                        <span>My Cars</span>
+                    </div>
+                    <div class="menu-item">
+                        <span class="menu-icon">🔔</span>
+                        <span>Notifications</span>
+                    </div>
+                    <div class="menu-item">
+                        <span class="menu-icon">💬</span>
+                        <span>Contact Support</span>
+                    </div>
+                </div>
+            </div>
+
+            <button class="fab">+</button>
+
+            <div class="bottom-nav">
+                <div class="nav-item" onclick="showPage('home-page')">
+                    <span class="nav-icon">🏠</span>
+                    <span class="nav-label">Home</span>
+                </div>
+                <div class="nav-item" onclick="showPage('services-page')">
+                    <span class="nav-icon">🔧</span>
+                    <span class="nav-label">Services</span>
+                </div>
+                <div class="nav-item active" onclick="showPage('profile-page')">
+                    <span class="nav-icon">👤</span>
+                    <span class="nav-label">Profile</span>
+                </div>
+            </div>
+        </div>
+    </div>
+
+    <!-- Service Request Page -->
+    <div id="service-request-page" class="page">
+        <div class="mobile-container">
+            <div class="header">
+                <h2 class="page-title">Service Request</h2>
+            </div>
+
+            <div class="content">
+                <div class="request-form">
+                    <!-- Personal Details Section -->
+                    <div class="personal-details-section">
+                        <h3 class="section-label">
+                            <span class="section-icon">👤</span>
+                            Personal Details
+                        </h3>
+                        <div class="personal-details-grid">
+                            <div class="input-group">
+                                <div class="input-wrapper">
+                                    <span class="input-icon">👤</span>
+                                    <input type="text" class="input-field" placeholder="Full Name" id="fullName">
+                                </div>
+                            </div>
+                            <div class="input-group">
+                                <div class="input-wrapper">
+                                    <span class="input-icon">�</span>
+                                    <input type="tel" class="input-field" placeholder="Phone Number" id="phoneNumber">
+                                </div>
+                            </div>
+                            <div class="input-group full-width">
+                                <div class="input-wrapper">
+                                    <span class="input-icon">📍</span>
+                                    <input type="text" class="input-field" placeholder="Full Address" id="address">
+                                </div>
+                            </div>
+                            <div class="input-group">
+                                <div class="input-wrapper">
+                                    <span class="input-icon">📧</span>
+                                    <input type="email" class="input-field" placeholder="Email Address" id="email">
+                                </div>
+                            </div>
+                        </div>
+                    </div>
+
+                    <!-- Car Details Section -->
+                    <div class="car-details-section">
+                        <h3 class="section-label">
+                            <span class="section-icon">🚗</span>
+                            Car Details
+                        </h3>
+                        <div class="input-group">
+                            <div class="input-wrapper">
+                                <span class="input-icon">�</span>
+                                <input type="text" class="input-field car-input" placeholder="e.g. Honda City" id="carInput">
+                            </div>
+                        </div>
+                    </div>
+
+                    <div class="service-type-section">
+                        <h3 class="section-label">
+                            <span class="section-icon">🔧</span>
+                            Service Type
+                        </h3>
+                        <div class="service-type-grid">
+                            <div class="service-type-btn" data-service="Denting/Painting">
+                                <span class="service-icon">🎨</span>
+                                <span>Denting/Painting</span>
+                            </div>
+                            <div class="service-type-btn" data-service="Service">
+                                <span class="service-icon">🔧</span>
+                                <span>Service</span>
+                            </div>
+                            <div class="service-type-btn" data-service="Electric Work">
+                                <span class="service-icon">⚡</span>
+                                <span>Electric Work</span>
+                            </div>
+                            <div class="service-type-btn" data-service="AC Work">
+                                <span class="service-icon">❄️</span>
+                                <span>AC Work</span>
+                            </div>
+                            <div class="service-type-btn" data-service="Restore Car">
+                                <span class="service-icon">💎</span>
+                                <span>Restore Car</span>
+                            </div>
+                        </div>
+                    </div>
+
+                    <div class="issue-section">
+                        <h3 class="section-label">
+                            <span class="section-icon">📝</span>
+                            Describe Issue
+                        </h3>
+                        <textarea class="issue-textarea" placeholder="Describe the problem..." id="issueDescription"></textarea>
+                    </div>
+                </div>
+            </div>
+
+            <div class="form-actions">
+                <button class="cancel-btn" onclick="showPage('home-page')">Cancel</button>
+                <button class="apply-now-btn" onclick="submitServiceRequest()">Apply Now</button>
+            </div>
+        </div>
+    </div>
+
+    <!-- Request Sent Success Page -->
+    <div id="request-sent-page" class="page">
+        <div class="success-container">
+            <div class="success-icon">
+                <div class="checkmark-circle">
+                    <div class="checkmark"></div>
+                </div>
+            </div>
+            <h2 class="success-title">Request Sent!</h2>
+            <p class="success-message">We have received your request. The mechanic will review it shortly.</p>
+            <p class="next-step">Next Step: Wait for approval.</p>
+            <button class="go-to-services-btn" onclick="showPage('services-page')">Go to My Services</button>
+        </div>
+    </div>
+
+    <script src="script.js"></script>
+</body>
+</html>
